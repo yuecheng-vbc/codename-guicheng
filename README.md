@@ -6,17 +6,29 @@
 
 ## 截图
 
-| 内城与外城 | 街道、绿带与车流 |
+| 城市俯瞰：内城 168m，外城延伸至 568m | 白天街景 |
 |---|---|
-| ![城市俯瞰](docs/screenshots/01_city_overview.png) | ![白天街景](docs/screenshots/02_street_day.png) |
+| ![城市俯瞰](docs/screenshots/01_city_overview.jpg) | ![白天街景](docs/screenshots/02_street_day.jpg) |
 
-| 夜间光照 | 第三人称角色 |
+| 黄昏：低角度暖光打在玻璃幕墙上 | 入夜：路灯与车灯统一点亮 |
 |---|---|
-| ![夜景](docs/screenshots/03_night.png) | ![角色](docs/screenshots/04_character_tps.png) |
+| ![黄昏](docs/screenshots/03_dusk_city.jpg) | ![夜景](docs/screenshots/04_night.jpg) |
 
-| 护城河与跨河大桥 | 追猎坦克 |
+| 雨夜街道：降雨粒子与湿润路面 | 机场停机坪：四架可驾驶飞机 |
 |---|---|
-| ![桥](docs/screenshots/05_river_bridge.png) | ![坦克](docs/screenshots/06_tank_chase.png) |
+| ![雨夜](docs/screenshots/05_rain_night.jpg) | ![机场](docs/screenshots/06_airport_dusk.jpg) |
+
+| 直升机：机炮与锁定 | 第三人称角色与骨骼挂枪 |
+|---|---|
+| ![直升机](docs/screenshots/07_helicopter.jpg) | ![角色](docs/screenshots/08_character_tps.jpg) |
+
+| 城市银行：金库突袭 | 码头：登船前的加密来电 |
+|---|---|
+| ![银行](docs/screenshots/09_bank_raid.jpg) | ![码头](docs/screenshots/10_dock.jpg) |
+
+| 护城河与跨河大桥 | 坦克追猎：桥梁撤离 |
+|---|---|
+| ![桥](docs/screenshots/11_river_bridge.jpg) | ![坦克](docs/screenshots/12_tank_chase.jpg) |
 
 ## 运行
 
