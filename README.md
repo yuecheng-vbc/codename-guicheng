@@ -1,0 +1,115 @@
+# 代号：归城
+
+单机 3D 开放城市动作游戏，使用 Godot 4.7 与 GDScript 开发。城市布局、车辆与枪械模型、贴图均由代码在运行时生成，音效与剧情配音由脚本离线合成后随仓库提供，除一个角色模型外不依赖外部美术资源。
+
+游戏有自由沙盒与 14 关主线两种模式。主线从机场的一通电话开始：取枪、袭击治安总署、夺取直升机、抢劫银行金库、突破六星围剿与坦克追猎，最后登岛。
+
+## 截图
+
+| 内城与外城 | 街道、绿带与车流 |
+|---|---|
+| ![城市俯瞰](docs/screenshots/01_city_overview.png) | ![白天街景](docs/screenshots/02_street_day.png) |
+
+| 夜间光照 | 第三人称角色 |
+|---|---|
+| ![夜景](docs/screenshots/03_night.png) | ![角色](docs/screenshots/04_character_tps.png) |
+
+| 护城河与跨河大桥 | 追猎坦克 |
+|---|---|
+| ![桥](docs/screenshots/05_river_bridge.png) | ![坦克](docs/screenshots/06_tank_chase.png) |
+
+## 运行
+
+需要 Godot 4.7 stable 标准版（不需要 .NET / C# 版本）。
+
+1. 打开 Godot，在项目管理器中选择「导入」，指向本目录的 `project.godot`；
+2. 编辑器内按 F5 运行。首次打开会生成 `.godot` 导入缓存，等待导入完成即可。
+
+导出 Windows 可执行文件：`export_presets.cfg` 已包含 Windows Desktop 预设，产物写入 `build/`（不入库）。
+
+## 操作
+
+| 按键 | 作用 |
+|---|---|
+| W A S D / 鼠标 | 移动 / 视角 |
+| Shift / 空格 | 疾跑 / 跳跃 |
+| C | 第一、第三人称切换 |
+| F | 上车、下车（车内 W / S 油门刹车，A / D 转向，H 喇叭） |
+| V | 飞行模式（Space 上升，Ctrl 下降） |
+| 鼠标左键 / 右键 / R | 射击 / 开镜 / 换弹 |
+| 1–9 / X | 切换武器 / 收枪 |
+| E | 商店购买、剧情交互 |
+| M | 全城地图 |
+| N / B | 切换时段 / 切换晴雨 |
+| F1–F4 | 画质档位 |
+| Esc | 释放鼠标、暂停 |
+
+死亡、通缉与出警规则见 [docs/操作说明.md](docs/操作说明.md)。
+
+## 项目结构
+
+```
+main.tscn              主场景，仅挂一个 Node3D 与 Main.gd
+project.godot          工程配置（autoload: GameEventBus）
+export_presets.cfg     Windows 导出预设
+scripts/               游戏逻辑，66 个脚本，约 34,000 行
+  Main.gd              城市生成、全局调度、通缉、载具派发
+  Player.gd            玩家控制器：步行、驾驶、飞行、射击、HUD
+  Car.gd               车辆物理（标量速度 + 世界矢量冲量）
+  CityTraffic.gd       路网与 AI 车流
+  Weapons.gd           武器数据表与枪模生成
+  story/               主线剧情：任务、对话、演出、触发区（28 个脚本）
+  visual/              材质库、屋顶细节、树木生成、植被 LOD
+tests/                 无头回归测试，51 个脚本
+tools/                 配音生成（voice）、城市布局指纹自检（godot）
+assets/models/         角色模型 Soldier.glb
+audio/                 合成音效与剧情配音
+docs/                  操作说明、台词全文、剧情审计、截图、技术汇报
+design_docs/           需求与策划文档
+技术文档.md             架构、渲染、物理、AI、性能工程
+```
+
+## 文档
+
+| 文件 | 内容 |
+|---|---|
+| [技术文档.md](技术文档.md) | 架构总览、渲染与画质、程序化生成、载具物理、AI、性能、技术债 |
+| [docs/操作说明.md](docs/操作说明.md) | 完整按键、死亡与通缉规则 |
+| [docs/持枪系统汇报.md](docs/持枪系统汇报.md) | 第一、第三人称持枪系统的改造记录 |
+| [docs/story_audit.md](docs/story_audit.md) | 剧情系统接入点与可复用 API 清单 |
+| [docs/voice_lines.json](docs/voice_lines.json) | 全部剧情台词 |
+| [design_docs/](design_docs/) | 需求、主线剧情开发计划、画质升级计划 |
+
+## 测试
+
+51 个无头测试，覆盖车辆碰撞的动量守恒、载具引用生命周期、路网寻路、剧情全流程（CP00–CP13）、警力调度与命中判定。
+
+```bash
+godot --headless --path . --script res://tests/_test_car_momentum.gd
+godot --headless --path . --script res://tests/_test_story_full.gd
+```
+
+整项目编译与启动自检：
+
+```bash
+godot --headless --path . --import          # 首次需要，生成导入缓存
+godot --headless --path . --quit-after 200  # 输出中没有 SCRIPT ERROR / Parse Error 即为通过
+```
+
+## 已知限制
+
+- 全城静态几何共用一个 `StaticBody3D`（约 1700 个碰撞形状），改动地形后需重建该物理体。
+- 车流沿路网折线行驶，不含变道与超车，属于简化交通模型。
+- 外城建筑为 MultiMesh 合批低模，近距离细节有限。
+
+其余问题与设计取舍见 `技术文档.md` 第 12 节。
+
+## 作者
+
+yuecheng
+
+## 许可
+
+本仓库尚未指定开源许可证。公开分发前请补充 `LICENSE`（MIT 或 Apache-2.0），并确认 `assets/models/Soldier.glb` 的原始授权允许再分发。
+
+© 2026 yuecheng

@@ -1,0 +1,37 @@
+# Godot 4 编辑器缓存与导入产物
+.godot/
+*.godot.log
+
+# 本地构建产物
+build/
+*.exe
+*.pck
+*.zip
+
+# 开发期临时脚本（回归测试在 tests/ 下，正常入库）
+_dbg_*.gd
+_diag_*.gd
+_probe_*.gd
+_repro_*.gd
+_bench_*.gd
+_shot_*.gd
+_export_*.gd
+_dbg_*.gd.uid
+_diag_*.gd.uid
+_probe_*.gd.uid
+_repro_*.gd.uid
+_bench_*.gd.uid
+_shot_*.gd.uid
+_export_*.gd.uid
+
+# Agent 临时目录
+.workbuddy/
+*.tmp
+*.tmp.png
+
+# 编辑器 / 系统杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,37 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="代号：归城"
+config/description="《代号：归城》—— 程序化生成的开放城市：驾驶 / 射击 / 主线剧情，全部资源运行时生成。"
+config/copyright="yuecheng"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameEventBus="*res://scripts/story/GameEventBus.gd"
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/vsync/vsync_mode=0
+
+[rendering]
+
+lights_and_shadows/directional_shadow/size=8192
+textures/default_filters/anisotropic_filtering_level=8
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/use_taa=true
